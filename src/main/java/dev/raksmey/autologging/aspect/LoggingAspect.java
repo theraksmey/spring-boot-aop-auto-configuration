@@ -1,9 +1,9 @@
 package dev.raksmey.autologging.aspect;
 
-
 import dev.raksmey.autologging.annotation.NoLogging;
 import dev.raksmey.autologging.configuration.AutoLoggingProperties;
 import dev.raksmey.autologging.support.LoggingMessageBuilder;
+import dev.raksmey.autologging.support.PatternExclusionUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -43,9 +43,16 @@ public class LoggingAspect {
             return joinPoint.proceed();
         }
 
+        String endpoint = getEndpoint(method);
+        String fullPath = buildFullPath(method.getDeclaringClass(), endpoint);
+
+        // Check if this endpoint should be excluded
+        if (PatternExclusionUtils.isExcluded(fullPath, properties.getExcludePatterns())) {
+            return joinPoint.proceed();
+        }
+
         String controllerName = method.getDeclaringClass().getSimpleName();
         String methodName = method.getName();
-        String endpoint = getEndpoint(method);
         Object[] args = joinPoint.getArgs();
 
         // Log request
@@ -83,6 +90,25 @@ public class LoggingAspect {
 
             throw e;
         }
+    }
+
+    private String buildFullPath(Class<?> clazz, String methodPath) {
+        String classPath = "";
+
+        if (clazz.isAnnotationPresent(RequestMapping.class)) {
+            RequestMapping classMapping = clazz.getAnnotation(RequestMapping.class);
+            if (classMapping.value().length > 0) {
+                classPath = classMapping.value()[0];
+            }
+        }
+
+        // Clean up method path (remove array brackets if present)
+        String cleanMethodPath = methodPath.replaceAll("[\\[\\]]", "");
+        if (cleanMethodPath.equals("Unknown endpoint") || cleanMethodPath.isEmpty()) {
+            return classPath;
+        }
+
+        return classPath + cleanMethodPath;
     }
 
     private String getEndpoint(Method method) {

@@ -3,6 +3,7 @@ package dev.raksmey.autologging.filter;
 
 import dev.raksmey.autologging.configuration.AutoLoggingProperties;
 import dev.raksmey.autologging.support.MaskingUtils;
+import dev.raksmey.autologging.support.PatternExclusionUtils;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,6 +35,13 @@ public class RequestResponseLoggingFilter extends OncePerRequestFilter {
 
         // Skip logging if disabled
         if (!properties.isEnabled()) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        // Check if this path should be excluded
+        String requestUri = request.getRequestURI();
+        if (PatternExclusionUtils.isExcluded(requestUri, properties.getExcludePatterns())) {
             filterChain.doFilter(request, response);
             return;
         }
