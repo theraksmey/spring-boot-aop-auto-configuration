@@ -14,6 +14,7 @@ public class AutoLoggingProperties {
     private boolean maskSensitiveData = true;
     private String[] sensitiveFields = {"password", "token", "secret", "authorization"};
     private String[] excludePatterns = {"/swagger-ui/**", "/v3/api-docs/**", "/webjars/**"};
+    private boolean excludeTemplateExpressions = true; // Add this new property
 
     public enum Level {
         TRACE, DEBUG, INFO, WARN, ERROR
@@ -74,5 +75,13 @@ public class AutoLoggingProperties {
 
     public void setExcludePatterns(String[] excludePatterns) {
         this.excludePatterns = excludePatterns;
+    }
+
+    public boolean isExcludeTemplateExpressions() {
+        return excludeTemplateExpressions;
+    }
+
+    public void setExcludeTemplateExpressions(boolean excludeTemplateExpressions) {
+        this.excludeTemplateExpressions = excludeTemplateExpressions;
     }
 }

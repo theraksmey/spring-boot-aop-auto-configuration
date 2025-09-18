@@ -44,6 +44,12 @@ public class LoggingAspect {
         }
 
         String endpoint = getEndpoint(method);
+
+        // NEW: Check if template expression exclusion is enabled and endpoint contains templates
+        if (properties.isExcludeTemplateExpressions() && containsTemplateExpression(endpoint)) {
+            return joinPoint.proceed();
+        }
+
         String fullPath = buildFullPath(method.getDeclaringClass(), endpoint);
 
         // Check if this endpoint should be excluded
@@ -90,6 +96,10 @@ public class LoggingAspect {
 
             throw e;
         }
+    }
+
+    private boolean containsTemplateExpression(String endpoint) {
+        return endpoint != null && endpoint.contains("${");
     }
 
     private String buildFullPath(Class<?> clazz, String methodPath) {

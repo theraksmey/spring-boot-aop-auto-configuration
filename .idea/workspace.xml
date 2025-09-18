@@ -5,11 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9042be0f-e686-41a5-8e24-650728064aeb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/dev/raksmey/autologging/support/PatternExclusionUtils.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/dev/raksmey/autologging/aspect/LoggingAspect.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/raksmey/autologging/aspect/LoggingAspect.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/dev/raksmey/autologging/configuration/AutoLoggingProperties.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/raksmey/autologging/configuration/AutoLoggingProperties.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/raksmey/autologging/filter/RequestResponseLoggingFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/raksmey/autologging/filter/RequestResponseLoggingFilter.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,6 +48,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.build&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -76,7 +75,10 @@
       <updated>1757853874197</updated>
       <workItem from="1757853875138" duration="1920000" />
       <workItem from="1757855809137" duration="7621000" />
-      <workItem from="1757901539164" duration="1415000" />
+      <workItem from="1757901539164" duration="4990000" />
+      <workItem from="1757939514527" duration="1801000" />
+      <workItem from="1757990389051" duration="22000" />
+      <workItem from="1758209934557" duration="583000" />
     </task>
     <servers />
   </component>
